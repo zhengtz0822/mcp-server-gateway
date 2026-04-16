@@ -9,7 +9,14 @@
       "WebSearch",
       "Bash(go mod *)",
       "Bash(go env *)",
-      "Bash(go build *)"
+      "Bash(go build *)",
+      "Bash(npx shadcn@latest *)",
+      "Bash(npx next *)",
+      "Bash(pnpm add *)",
+      "Bash(pnpm approve-builds *)",
+      "Bash(pnpm install *)",
+      "Bash(pnpm build *)",
+      "Bash(npx *)"
     ]
   }
 }
