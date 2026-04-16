@@ -1,0 +1,21 @@
+server:
+  port: 8080
+  mode: debug  # debug, release
+
+database:
+  host: localhost
+  port: 5432
+  user: mcp
+  password: mcp_dev
+  dbname: mcp_gateway
+  sslmode: disable
+
+mcp:
+  transport: both  # both, sse, streamable_http
+  sse_endpoint: /sse
+  message_endpoint: /message
+  streamable_endpoint: /mcp
+
+log:
+  level: info  # debug, info, warn, error
+  format: json  # json, console

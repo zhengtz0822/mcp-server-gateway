@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(go version *)",
+      "Bash(pnpm --version)",
+      "Bash(docker --version)",
+      "WebFetch(domain:github.com)",
+      "WebFetch(domain:ui.shadcn.com)",
+      "WebSearch",
+      "Bash(go mod *)",
+      "Bash(go env *)",
+      "Bash(go build *)"
+    ]
+  }
+}

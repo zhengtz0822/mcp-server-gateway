@@ -1,0 +1,19 @@
+{
+  "name": "mcp-server-gateway",
+  "version": "0.1.0",
+  "private": true,
+  "description": "可配置化 MCP Tool Server - 零代码、配置驱动的通用 MCP 工具平台",
+  "scripts": {
+    "dev:backend": "pnpm --filter backend dev",
+    "dev:frontend": "pnpm --filter frontend dev",
+    "dev": "pnpm run dev:backend & pnpm run dev:frontend",
+    "build:backend": "pnpm --filter backend build",
+    "build:frontend": "pnpm --filter frontend build",
+    "build": "pnpm run build:backend && pnpm run build:frontend",
+    "lint": "pnpm -r lint"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "pnpm": ">=8.0.0"
+  }
+}
