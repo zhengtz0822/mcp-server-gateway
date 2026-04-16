@@ -16,7 +16,9 @@
       "Bash(pnpm approve-builds *)",
       "Bash(pnpm install *)",
       "Bash(pnpm build *)",
-      "Bash(npx *)"
+      "Bash(npx *)",
+      "Bash(PGPASSWORD=mcp_dev psql -h localhost -p 5432 -U mcp -d mcp_gateway -c \"SELECT 1\")",
+      "Bash(PGPASSWORD=postgres psql -h localhost -p 5432 -U postgres -d postgres -c \"SELECT 1\")"
     ]
   }
 }

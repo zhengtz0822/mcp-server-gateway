@@ -13,7 +13,7 @@ func AutoMigrate(db *gorm.DB) error {
 	}
 
 	// Composite unique index: tool name is unique within an app
-	db.Exec("CREATE UNIQUE INDEX IF NOT EXISTS idx_tools_app_id_name ON tools(app_id, name) WHERE deleted_at IS NULL")
+	db.Exec("CREATE UNIQUE INDEX IF NOT EXISTS idx_tools_app_id_name ON tools(app_id, name)")
 
 	return nil
 }

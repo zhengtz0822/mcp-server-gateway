@@ -62,7 +62,7 @@ func (r *toolRepository) List(offset, limit int, appID string) ([]model.Tool, in
 	}
 
 	query.Count(&total)
-	if err := query.Offset(offset).Limit(limit).Order("created_at DESC").Find(&tools).Error; err != nil {
+	if err := query.Offset(offset).Limit(limit).Order("created_at DESC").Preload("App").Find(&tools).Error; err != nil {
 		return nil, 0, err
 	}
 	return tools, total, nil
