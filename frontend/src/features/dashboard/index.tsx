@@ -1,4 +1,3 @@
-import { Button } from '@/components/ui/button'
 import {
   Card,
   CardContent,
@@ -6,215 +5,177 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card'
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { ConfigDrawer } from '@/components/config-drawer'
 import { Header } from '@/components/layout/header'
 import { Main } from '@/components/layout/main'
-import { TopNav } from '@/components/layout/top-nav'
 import { ProfileDropdown } from '@/components/profile-dropdown'
 import { Search } from '@/components/search'
 import { ThemeSwitch } from '@/components/theme-switch'
-import { Analytics } from './components/analytics'
-import { Overview } from './components/overview'
-import { RecentSales } from './components/recent-sales'
+import { useApps } from '@/hooks/use-apps'
+import { useTools } from '@/hooks/use-tools'
+import { useSKKeys } from '@/hooks/use-keys'
+import { useCallLogs } from '@/hooks/use-logs'
+import { Activity, Key, Wrench, Server } from 'lucide-react'
 
 export function Dashboard() {
+  const { data: appsData } = useApps(1, 1)
+  const { data: toolsData } = useTools(1, 1)
+  const { data: keysData } = useSKKeys(1, 1)
+  const { data: logsData } = useCallLogs(1, 1)
+
+  const stats = [
+    {
+      title: '应用数',
+      value: appsData?.total ?? 0,
+      description: '已注册的 API 应用',
+      icon: Server,
+    },
+    {
+      title: '工具数',
+      value: toolsData?.total ?? 0,
+      description: '已配置的 MCP 工具',
+      icon: Wrench,
+    },
+    {
+      title: '密钥数',
+      value: keysData?.total ?? 0,
+      description: '活跃的 SK 密钥',
+      icon: Key,
+    },
+    {
+      title: '调用次数',
+      value: logsData?.total ?? 0,
+      description: '工具执行总次数',
+      icon: Activity,
+    },
+  ]
+
   return (
     <>
-      {/* ===== Top Heading ===== */}
       <Header>
-        <TopNav links={topNav} />
-        <div className='ms-auto flex items-center space-x-4'>
-          <Search />
+        <Search />
+        <div className='ms-auto flex items-center gap-4'>
           <ThemeSwitch />
           <ConfigDrawer />
           <ProfileDropdown />
         </div>
       </Header>
 
-      {/* ===== Main ===== */}
       <Main>
-        <div className='mb-2 flex items-center justify-between space-y-2'>
-          <h1 className='text-2xl font-bold tracking-tight'>Dashboard</h1>
-          <div className='flex items-center space-x-2'>
-            <Button>Download</Button>
-          </div>
+        <div className='mb-2'>
+          <h1 className='text-2xl font-bold tracking-tight'>仪表板</h1>
+          <p className='text-muted-foreground'>
+            MCP Gateway 平台概览。
+          </p>
         </div>
-        <Tabs
-          orientation='vertical'
-          defaultValue='overview'
-          className='space-y-4'
-        >
-          <div className='w-full overflow-x-auto pb-2'>
-            <TabsList>
-              <TabsTrigger value='overview'>Overview</TabsTrigger>
-              <TabsTrigger value='analytics'>Analytics</TabsTrigger>
-              <TabsTrigger value='reports' disabled>
-                Reports
-              </TabsTrigger>
-              <TabsTrigger value='notifications' disabled>
-                Notifications
-              </TabsTrigger>
-            </TabsList>
-          </div>
-          <TabsContent value='overview' className='space-y-4'>
-            <div className='grid gap-4 sm:grid-cols-2 lg:grid-cols-4'>
-              <Card>
-                <CardHeader className='flex flex-row items-center justify-between space-y-0 pb-2'>
-                  <CardTitle className='text-sm font-medium'>
-                    Total Revenue
-                  </CardTitle>
-                  <svg
-                    xmlns='http://www.w3.org/2000/svg'
-                    viewBox='0 0 24 24'
-                    fill='none'
-                    stroke='currentColor'
-                    strokeLinecap='round'
-                    strokeLinejoin='round'
-                    strokeWidth='2'
-                    className='h-4 w-4 text-muted-foreground'
-                  >
-                    <path d='M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6' />
-                  </svg>
-                </CardHeader>
-                <CardContent>
-                  <div className='text-2xl font-bold'>$45,231.89</div>
-                  <p className='text-xs text-muted-foreground'>
-                    +20.1% from last month
-                  </p>
-                </CardContent>
-              </Card>
-              <Card>
-                <CardHeader className='flex flex-row items-center justify-between space-y-0 pb-2'>
-                  <CardTitle className='text-sm font-medium'>
-                    Subscriptions
-                  </CardTitle>
-                  <svg
-                    xmlns='http://www.w3.org/2000/svg'
-                    viewBox='0 0 24 24'
-                    fill='none'
-                    stroke='currentColor'
-                    strokeLinecap='round'
-                    strokeLinejoin='round'
-                    strokeWidth='2'
-                    className='h-4 w-4 text-muted-foreground'
-                  >
-                    <path d='M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2' />
-                    <circle cx='9' cy='7' r='4' />
-                    <path d='M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75' />
-                  </svg>
-                </CardHeader>
-                <CardContent>
-                  <div className='text-2xl font-bold'>+2350</div>
-                  <p className='text-xs text-muted-foreground'>
-                    +180.1% from last month
-                  </p>
-                </CardContent>
-              </Card>
-              <Card>
-                <CardHeader className='flex flex-row items-center justify-between space-y-0 pb-2'>
-                  <CardTitle className='text-sm font-medium'>Sales</CardTitle>
-                  <svg
-                    xmlns='http://www.w3.org/2000/svg'
-                    viewBox='0 0 24 24'
-                    fill='none'
-                    stroke='currentColor'
-                    strokeLinecap='round'
-                    strokeLinejoin='round'
-                    strokeWidth='2'
-                    className='h-4 w-4 text-muted-foreground'
-                  >
-                    <rect width='20' height='14' x='2' y='5' rx='2' />
-                    <path d='M2 10h20' />
-                  </svg>
-                </CardHeader>
-                <CardContent>
-                  <div className='text-2xl font-bold'>+12,234</div>
-                  <p className='text-xs text-muted-foreground'>
-                    +19% from last month
-                  </p>
-                </CardContent>
-              </Card>
-              <Card>
-                <CardHeader className='flex flex-row items-center justify-between space-y-0 pb-2'>
-                  <CardTitle className='text-sm font-medium'>
-                    Active Now
-                  </CardTitle>
-                  <svg
-                    xmlns='http://www.w3.org/2000/svg'
-                    viewBox='0 0 24 24'
-                    fill='none'
-                    stroke='currentColor'
-                    strokeLinecap='round'
-                    strokeLinejoin='round'
-                    strokeWidth='2'
-                    className='h-4 w-4 text-muted-foreground'
-                  >
-                    <path d='M22 12h-4l-3 9L9 3l-3 9H2' />
-                  </svg>
-                </CardHeader>
-                <CardContent>
-                  <div className='text-2xl font-bold'>+573</div>
-                  <p className='text-xs text-muted-foreground'>
-                    +201 since last hour
-                  </p>
-                </CardContent>
-              </Card>
-            </div>
-            <div className='grid grid-cols-1 gap-4 lg:grid-cols-7'>
-              <Card className='col-span-1 lg:col-span-4'>
-                <CardHeader>
-                  <CardTitle>Overview</CardTitle>
-                </CardHeader>
-                <CardContent className='ps-2'>
-                  <Overview />
-                </CardContent>
-              </Card>
-              <Card className='col-span-1 lg:col-span-3'>
-                <CardHeader>
-                  <CardTitle>Recent Sales</CardTitle>
-                  <CardDescription>
-                    You made 265 sales this month.
-                  </CardDescription>
-                </CardHeader>
-                <CardContent>
-                  <RecentSales />
-                </CardContent>
-              </Card>
-            </div>
-          </TabsContent>
-          <TabsContent value='analytics' className='space-y-4'>
-            <Analytics />
-          </TabsContent>
-        </Tabs>
+
+        <div className='grid gap-4 sm:grid-cols-2 lg:grid-cols-4'>
+          {stats.map((stat) => (
+            <Card key={stat.title}>
+              <CardHeader className='flex flex-row items-center justify-between space-y-0 pb-2'>
+                <CardTitle className='text-sm font-medium'>
+                  {stat.title}
+                </CardTitle>
+                <stat.icon className='h-4 w-4 text-muted-foreground' />
+              </CardHeader>
+              <CardContent>
+                <div className='text-2xl font-bold'>{stat.value}</div>
+                <p className='text-xs text-muted-foreground'>
+                  {stat.description}
+                </p>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+
+        <div className='mt-6 grid grid-cols-1 gap-4 lg:grid-cols-7'>
+          <Card className='col-span-1 lg:col-span-4'>
+            <CardHeader>
+              <CardTitle>最近调用</CardTitle>
+              <CardDescription>最新的工具执行记录</CardDescription>
+            </CardHeader>
+            <CardContent>
+              <RecentCallsList />
+            </CardContent>
+          </Card>
+          <Card className='col-span-1 lg:col-span-3'>
+            <CardHeader>
+              <CardTitle>快速信息</CardTitle>
+              <CardDescription>MCP Gateway 端点</CardDescription>
+            </CardHeader>
+            <CardContent>
+              <div className='space-y-3'>
+                <div className='flex items-center justify-between'>
+                  <span className='text-sm text-muted-foreground'>SSE 端点</span>
+                  <code className='text-xs bg-muted px-2 py-1 rounded'>/sse</code>
+                </div>
+                <div className='flex items-center justify-between'>
+                  <span className='text-sm text-muted-foreground'>StreamableHTTP</span>
+                  <code className='text-xs bg-muted px-2 py-1 rounded'>/mcp</code>
+                </div>
+                <div className='flex items-center justify-between'>
+                  <span className='text-sm text-muted-foreground'>管理 API</span>
+                  <code className='text-xs bg-muted px-2 py-1 rounded'>/api/v1</code>
+                </div>
+                <div className='flex items-center justify-between'>
+                  <span className='text-sm text-muted-foreground'>认证方式</span>
+                  <code className='text-xs bg-muted px-2 py-1 rounded'>?key=sk_xxx</code>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
       </Main>
     </>
   )
 }
 
-const topNav = [
-  {
-    title: 'Overview',
-    href: 'dashboard/overview',
-    isActive: true,
-    disabled: false,
-  },
-  {
-    title: 'Customers',
-    href: 'dashboard/customers',
-    isActive: false,
-    disabled: true,
-  },
-  {
-    title: 'Products',
-    href: 'dashboard/products',
-    isActive: false,
-    disabled: true,
-  },
-  {
-    title: 'Settings',
-    href: 'dashboard/settings',
-    isActive: false,
-    disabled: true,
-  },
-]
+function RecentCallsList() {
+  const { data, isLoading } = useCallLogs(1, 5)
+
+  if (isLoading) {
+    return <p className='text-sm text-muted-foreground'>加载中...</p>
+  }
+
+  if (!data?.items.length) {
+    return (
+      <p className='text-sm text-muted-foreground'>
+        暂无调用记录，执行工具后记录将显示在此处。
+      </p>
+    )
+  }
+
+  return (
+    <ul className='space-y-3'>
+      {data.items.map((log) => (
+        <li key={log.id} className='flex items-center justify-between gap-3'>
+          <div className='min-w-0 flex-1'>
+            <p className='truncate text-sm font-medium'>
+              {log.tool?.display_name || log.tool?.name || '未知工具'}
+            </p>
+            <p className='text-xs text-muted-foreground'>
+              {log.sk_key?.name || '未知密钥'} &middot;{' '}
+              {new Date(log.created_at).toLocaleString()}
+            </p>
+          </div>
+          <div className='flex items-center gap-2'>
+            <span
+              className={`text-xs font-medium ${
+                log.status_code >= 200 && log.status_code < 300
+                  ? 'text-green-600'
+                  : log.status_code >= 400
+                    ? 'text-red-600'
+                    : 'text-yellow-600'
+              }`}
+            >
+              {log.status_code}
+            </span>
+            <span className='text-xs text-muted-foreground'>
+              {log.duration_ms}ms
+            </span>
+          </div>
+        </li>
+      ))}
+    </ul>
+  )
+}

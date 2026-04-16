@@ -24,76 +24,76 @@ export const sidebarData: SidebarData = {
     {
       name: 'MCP Gateway',
       logo: Command,
-      plan: 'Configurable Tool Server',
+      plan: '可配置化工具服务',
     },
   ],
   navGroups: [
     {
-      title: 'General',
+      title: '导航',
       items: [
         {
-          title: 'Dashboard',
+          title: '仪表板',
           url: '/',
           icon: LayoutDashboard,
         },
         {
-          title: 'Applications',
+          title: '应用管理',
           url: '/apps',
           icon: Package,
         },
         {
-          title: 'Tools',
+          title: '工具管理',
           url: '/tools',
           icon: Wrench,
         },
         {
-          title: 'SK Keys',
+          title: 'SK 密钥',
           url: '/keys',
           icon: KeyRound,
         },
         {
-          title: 'Call Logs',
+          title: '调用日志',
           url: '/logs',
           icon: ScrollText,
         },
       ],
     },
     {
-      title: 'Other',
+      title: '其他',
       items: [
         {
-          title: 'Settings',
+          title: '设置',
           icon: Settings,
           items: [
             {
-              title: 'Profile',
+              title: '个人资料',
               url: '/settings',
               icon: UserCog,
             },
             {
-              title: 'Account',
+              title: '账户',
               url: '/settings/account',
               icon: Wrench,
             },
             {
-              title: 'Appearance',
+              title: '外观',
               url: '/settings/appearance',
               icon: Palette,
             },
             {
-              title: 'Notifications',
+              title: '通知',
               url: '/settings/notifications',
               icon: Bell,
             },
             {
-              title: 'Display',
+              title: '显示',
               url: '/settings/display',
               icon: Monitor,
             },
           ],
         },
         {
-          title: 'Help Center',
+          title: '帮助中心',
           url: '/help-center',
           icon: HelpCircle,
         },
